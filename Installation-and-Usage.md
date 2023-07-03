@@ -86,3 +86,7 @@ metrics-emoji.
 ![Replay View](https://github.com/cyber-defence-campus/RemoteIDReceiver/blob/main/Receiver/resources/images/replayview.png)
 
 For further instructions please read Section 5.2.2 of [the Bachelor thesis](Bachelor_Thesis_Drone_Monitoring_System.pdf).
+
+# TODO
+* Check which port is the app actually running on
+* Add running the app in different modes: pcap file, LTE, ...
