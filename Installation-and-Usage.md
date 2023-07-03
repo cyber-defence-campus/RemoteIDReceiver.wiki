@@ -10,8 +10,8 @@ Our setup consisted of a Raspberry Pi 4 running a Lite OS 64-bit and an iPad Air
 An installation script is provided inside `Receiver/` folder which:
 * installs Python, pip and all required dependencies
 * copies the required files to run the application into `/opt` directory
-* creates and sets up a system service that monitors the wireless traffi
-* starts the system service 
+* creates and sets up a system service that monitors the wireless traffic
+* starts the system service and the web application frontend and backend
 
 `sudo sh install.sh`
 
@@ -25,6 +25,11 @@ A useful advantage of installing the system on a Raspi is its portability. Once 
 
 In our tests we installed Lite OS 64-bits into a Raspberry Pi 4.
 
+To install the application on the Raspi, connect to it from another device via ssh:
+` ssh <raspberrypi_hostname>@raspberrypi_ipaddress>.local `
+
+Go to the repository's folder `Receiver/` and tun the install command mentioned above.
+
 # Usage
 The user can interact with the monitoring system via the web UI. The system's UI can be accessed via a web browser over the local network and it has been tested with the following web browsers: **Safari, Chrome and Firefox.**
 
@@ -32,10 +37,26 @@ The user can interact with the monitoring system via the web UI. The system's UI
 * a WLAN interface with **monitoring/promiscuous capabilities** (e.g., _EDIMAX EW-7811Un Wi-Fi adapter_)
 * a client with Internet connection and a browser to access the web UI. The client can be the same machine running the system or an additional device (if a RPI is used to run the system) connected to the same network.
 
+## Starting application
+The installation script starts the monitoring service and the web application frontend automatically, however, when the system is turned off, they need to be run again:
+
+`systemctl daemon-reload`
+
+`systemctl enable dsniffer`
+
+`systemctl start dsniffer`
+
+If the system runs on the Raspi, ssh to it first from another device, and then run the commands above.
+
+**TODO:** Restart service on boot or just create a script with the previous commands at least
+
+## User Interface
+If the installation was done on a laptop no additional client is needed. If the installation was done on a Raspi, connect the client to the same network as the Raspi (LAN/WLAN) and visit the Raspi's IP address from the web browser.
+
 ### Access web application
 From the client device open a browser and visit `<web_app_host_ip>`.
 
-If the installation was done on a laptop no additional client is needed. If the installation was done on a Raspi, connect the client to the same network as the Raspi (LAN/WLAN) and visit the Raspi's IP address from the web browser.
+
 
 Whenever a user accesses the application for the first time, a setup 
 view appears (see below), requesting a google maps key.
@@ -54,9 +75,6 @@ Optionally the flown path of the drone as well as the pilot location
 ("P"-pin) and the starting point (home location, "H"-pin). Each drone 
 receives its own colour to distinguish the different drones. To display drone details, 
 simply click on the drone.
-
-
-
 
 ![Spoofed drone](https://github.com/cyber-defence-campus/RemoteIDReceiver/blob/main/Receiver/resources/images/monitorview.png)
 
