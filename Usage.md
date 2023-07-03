@@ -1,5 +1,3 @@
-# Usage
-
 1. Access web application from web browser: `<web_app_host_ip>.local` (in this case, the Raspberry´s IP address)
 
 Whenever a browser accesses the application for the first time (e.g., from a tablet or a laptop), a setup 
