@@ -38,13 +38,17 @@ The user can interact with the monitoring system via the web UI. The system's UI
 * a client with Internet connection and a browser to access the web UI. The client can be the same machine running the system or an additional device (if a RPI is used to run the system) connected to the same network.
 
 ## Starting application
-The installation script starts the monitoring service and the web application frontend automatically, however, when the system is turned off, they need to be run again:
+The installation script starts the monitoring service and the web application frontend automatically. It can be started manually by restarting the `dsniffer.service` (sudo required):
 
-`systemctl daemon-reload`
+```
+systemctl daemon-reload
+systemctl enable dsniffer
+systemctl start dsniffer
+```
 
-`systemctl enable dsniffer`
+It can also be started running the python script `/backend/dronesniffer/main.py`:
 
-`systemctl start dsniffer`
+`pyton3 /Receiver/backend/dronesniffer/main.py -p 80`
 
 If the system runs on the Raspi, ssh to it first from another device, and then run the commands above.
 
@@ -86,7 +90,3 @@ metrics-emoji.
 ![Replay View](https://github.com/cyber-defence-campus/RemoteIDReceiver/blob/main/Receiver/resources/images/replayview.png)
 
 For further instructions please read Section 5.2.2 of [the Bachelor thesis](Bachelor_Thesis_Drone_Monitoring_System.pdf).
-
-# TODO
-* Check which port is the app actually running on
-* Add running the app in different modes: pcap file, LTE, ...
