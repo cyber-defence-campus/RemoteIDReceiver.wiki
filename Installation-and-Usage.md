@@ -38,21 +38,26 @@ The user can interact with the monitoring system via the web UI. The system's UI
 * a client with Internet connection and a browser to access the web UI. The client can be the same machine running the system or an additional device (if a RPI is used to run the system) connected to the same network.
 
 ## Starting application
-The installation script starts the monitoring service and the web application frontend automatically. It can be started manually by restarting the `dsniffer.service` (sudo required):
+The application can be manually started by restarting the `dsniffer.service` service or running the python script `opt/dsniffer/backend/dronesniffer/main.py`. 
 
+Run python script (from /opt/dsniffer/ due to relative paths):
+```bash
+sudo python3 ./backend/dronesniffer/main.py -p [PORT]
+```
+
+or restart service :
 ```
 systemctl daemon-reload
 systemctl enable dsniffer
 systemctl start dsniffer
 ```
+The frontend of the application will run on localhost:80 or the specified port.
 
-It can also be started running the python script `/backend/dronesniffer/main.py`:
+*Note:* It needs to be run with `sudo` since the wifi interfaces requires privileges to work in monitor mode.
 
-`pyton3 /Receiver/backend/dronesniffer/main.py -p 80`
 
 If the system runs on the Raspi, ssh to it first from another device, and then run the commands above.
 
-**TODO:** Restart service on boot or just create a script with the previous commands at least
 
 ## User Interface
 If the installation was done on a laptop no additional client is needed. If the installation was done on a Raspi, connect the client to the same network as the Raspi (LAN/WLAN) and visit the Raspi's IP address from the web browser.
@@ -71,7 +76,7 @@ view appears (see below), requesting a google maps key.
 To start monitoring, a WLAN interface (**with monitor mode capabilities**) has to be chosen via the Settings (in the top left corner) 
 and saved. 
 
-The WLAN interface has to be plugged into the system where the installation was done.
+The WLAN interface has to be plugged into the system where the installation was done (e.g., RPI or Laptop running the app)
 
 ### View drones
 Actively monitored drones are listed in the list in the bottom left corner. 
