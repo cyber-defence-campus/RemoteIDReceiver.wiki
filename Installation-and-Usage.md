@@ -7,8 +7,16 @@ Our setup consisted of a Raspberry Pi 4 running a Lite OS 64-bit and an iPad Air
 
 # Installation
 
-An installation script is provided inside `Receiver/` folder which:
-* installs Python, pip and all required dependencies
+* Make sure you have Python and pip installed
+* Install the requirements on the `Receiver/` directory
+
+` sudo pip3 install -r ./requirements.txt`
+
+* Run the script which starts the web app on the specified port
+
+`sudo python3 ./backend/dronesniffer/main.py -p [PORT]`
+
+Alternatively, an installation script is also provided inside `Receiver/` folder which:
 * copies the required files to run the application into `/opt` directory
 * creates and sets up a system service that monitors the wireless traffic
 * starts the system service and the web application frontend and backend
@@ -28,7 +36,7 @@ In our tests we installed Lite OS 64-bits into a Raspberry Pi 4.
 To install the application on the Raspi, connect to it from another device via ssh:
 ` ssh <raspberrypi_hostname>@raspberrypi_ipaddress>.local `
 
-Go to the repository's folder `Receiver/` and tun the install command mentioned above.
+Go to the repository's folder `Receiver/` and run the install command mentioned above.
 
 # Usage
 The user can interact with the monitoring system via the web UI. The system's UI can be accessed via a web browser over the local network and it has been tested with the following web browsers: **Safari, Chrome and Firefox.**
