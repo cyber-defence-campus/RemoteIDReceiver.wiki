@@ -5,34 +5,6 @@ The system is meant to run in any Linux distribution. For better portability we 
 
 Our setup consisted of a Raspberry Pi 4 running a Lite OS 64-bit and an iPad Air 4th Generation. However, performance on RPI can be low and sometimes a lot of packets are lost.
 
-# Installation
-
-* Make sure you have Python and pip installed
-* Install the requirements on the `Receiver/` directory
-
-``` 
-sudo pip3 install -r ./requirements.txt
-```
-
-* Run the script which starts the web app on the specified port
-
-```
-sudo python3 ./backend/dronesniffer/main.py -p [PORT]
-```
-
-This will start a web server running the web application on port `80`. To specify a port add the parameter `-p` or `--port` with the port number.
-
-Alternatively, an installation script is also provided inside `Receiver/` folder which:
-* copies the required files to run the application into `/opt/dsniffer/` directory
-* creates and enables system service that executes the receiver application at boot time
-
-```
-sudo sh install_service.sh
-```
-
-**Note:** An Internet connection is necessary to download all the dependencies and load the web interface.
- 
-
 ## Raspberry Pi OS installation
 A useful advantage of installing the system on a Raspi is its portability. Once set up, it can simply be plugged into most devices and is ready to go without requiring any client-side installation but only a web browser.
 
@@ -41,7 +13,7 @@ In our tests we installed Lite OS 64-bits into a Raspberry Pi 4.
 To install the application on the Raspi, connect to it from another device via ssh:
 ` ssh <raspberrypi_hostname>@raspberrypi_ipaddress>.local `
 
-Download the repository and follow the installation steps mentioned above.
+Download the repository and follow the installation steps mentioned in the [README file](https://github.com/cyber-defence-campus/RemoteIDReceiver/tree/main/Receiver#readme)
 
 # Usage
 The user can interact with the monitoring system via the web UI. The system's UI can be accessed via a web browser over the local network and it has been tested with the following web browsers: **Safari, Chrome and Firefox.**
